@@ -1,0 +1,20 @@
+
+<head>
+    <title>Video Search</title>
+</head>
+<body>
+    <h1>Search for Videos</h1>
+    <form method="get">
+        {{ form.as_p }}
+        <button type="submit">Search</button>
+    </form>
+
+    <h2>Results for "{{ query }}"</h2>
+    <ul>
+        {% for video in results %}
+            <li>{{ video.title }}</li>
+        {% empty %}
+            <li>No videos found.</li>
+        {% endfor %}
+    </ul>
+</body>
