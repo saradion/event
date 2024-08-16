@@ -1,6 +1,5 @@
 from django.db import models
 from django.contrib.auth.models import User
-from hitcount.models import HitCountMixin
 from django.utils.text import slugify
 # Create your models here.
 
@@ -23,12 +22,12 @@ class spokesman(models.Model):
 
 class video_table(models.Model):
     category_choices = (
-        ('category1', 'Category 1'),
-        ('category2', 'Category 2'),
-        ('category3', 'Category 3'),
-        ('category4', 'Category 4'),
-        ('category5', 'Category 5'),
-        ('category6', 'Category 6'),
+        ('category1', 'پزشکی'),
+        ('category2', 'نانو'),
+        ('category3', 'هوافضا'),
+        ('category4', 'محیط زیست'),
+        ('category5', 'صنایع شیمیایی'),
+        ('category6', 'معماری'),
     )
     category = models.CharField(max_length=50, choices=category_choices)
     video_file = models.FileField(upload_to='video_tables/')
@@ -37,7 +36,7 @@ class video_table(models.Model):
     views = models.PositiveIntegerField(default=0)
     likes = models.PositiveIntegerField(default=0)
     slug = models.SlugField(unique=True, blank=True)
-    spokesman = models.ForeignKey(spokesman, on_delete=models.CASCADE, default='')
+    spokesman = models.ForeignKey(spokesman, on_delete=models.CASCADE, default=' ')
     class Meta:
         verbose_name_plural = "همه ویدیوها"
         verbose_name = "ویدیو"
@@ -59,6 +58,7 @@ class main_video(models.Model):
     spokesman = models.ForeignKey(spokesman, on_delete=models.CASCADE, default='')
     class Meta:
         verbose_name = "ویدیوی اصلی"
+        verbose_name_plural = "ویدیوی اصلی"
 
     def save(self, *args, **kwargs):
         if not self.slug:

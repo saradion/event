@@ -31,8 +31,11 @@ class main_page(APIView):
             'category4': video_table_serializer(videotables.filter(category='category4'), many=True).data,
             'category5': video_table_serializer(videotables.filter(category='category5'), many=True).data,
             'category6': video_table_serializer(videotables.filter(category='category6'), many=True).data,
-            }
+        }
 
+
+        spokesman_list = spokesman.objects.all()
+        spokesman_data = spokesman_serializer(spokesman_list, many=True, context={'request':request})
 
 
 #everything about footer content is here
@@ -64,11 +67,6 @@ class main_page(APIView):
 # this part is for ads and sponsors
         ads_list = ads.objects.all().order_by('position')
         ads_data = ads_serializer(ads_list, many=True, context={'request':request})
-
-
-# where the video creators data is
-        spokesman_list = spokesman.objects.all()
-        spokesman_data = spokesman_serializer(spokesman_list, many=True, context={'request':request})
 
 
 # the news section
