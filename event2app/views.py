@@ -12,6 +12,8 @@ from rest_framework.permissions import AllowAny
 from rest_framework.authentication import SessionAuthentication, BasicAuthentication
 from rest_framework.views import APIView
 from .forms import signupform
+import logging
+
 
 class main_page(APIView):
     def get(self, request):
@@ -24,18 +26,19 @@ class main_page(APIView):
 
 # included by 6 categories to upload videos
         videotables = video_table.objects.all()
-        videotables_data ={
-            'category1': video_table_serializer(videotables.filter(category='category1'), many=True).data,
-            'category2': video_table_serializer(videotables.filter(category='category2'), many=True).data,
-            'category3': video_table_serializer(videotables.filter(category='category3'), many=True).data,
-            'category4': video_table_serializer(videotables.filter(category='category4'), many=True).data,
-            'category5': video_table_serializer(videotables.filter(category='category5'), many=True).data,
-            'category6': video_table_serializer(videotables.filter(category='category6'), many=True).data,
-        }
+        videotables_data ={}
+        logger = logging.getLogger(__name__)
+
+        for category in ['category1', 'category2', 'category3', 'category4', 'category5', 'category6']:
+            serialized_data = video_table_serializer(videotables.filter(category=category), many=True).data
+            if not serialized_data:
+                logger.debug(f"No data found for {category}")
+            videotables_data[category] = serialized_data
+
 
 
         spokesman_list = spokesman.objects.all()
-        spokesman_data = spokesman_serializer(spokesman_list, many=True, context={'request':request})
+        spokesman_data = spokesman_serializer(spokesman_list, many=True, context={'request':request}).data
 
 
 #everything about footer content is here
@@ -66,25 +69,25 @@ class main_page(APIView):
 
 # this part is for ads and sponsors
         ads_list = ads.objects.all().order_by('position')
-        ads_data = ads_serializer(ads_list, many=True, context={'request':request})
+        ads_data = ads_serializer(ads_list, many=True, context={'request':request}).data
 
 
 # the news section
         news_items = news.objects.all().order_by('-id')
-        news_data = news_serializer(news_items, many=True, context={'request': request})
+        news_data = news_serializer(news_items, many=True, context={'request': request}).data
 
 
         top_liked = video_table.objects.all().order_by('-likes')[:3]
-        top_liked_data = video_table_serializer(top_liked, many= True, context={'request': request})
+        top_liked_data = video_table_serializer(top_liked, many= True, context={'request': request}).data
         
         
         top_viewed = video_table.objects.all().order_by('-views')[:3]
-        top_viewed_data = video_table_serializer(top_viewed, many=True, context={'request': request})
+        top_viewed_data = video_table_serializer(top_viewed, many=True, context={'request': request}).data
 
 
 
         guest_list = guest.objects.all()
-        guest_data = guest_serializer(guest_list, many=True, context={'request': request})
+        guest_data = guest_serializer(guest_list, many=True, context={'request': request}).data
 
 
 # gets all the variables that contain data of the main page and puts it into one dictionary

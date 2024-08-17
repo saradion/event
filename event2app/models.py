@@ -76,10 +76,11 @@ class main_video(models.Model):
 
     
 class maincontent(models.Model):
-    title = models.CharField(max_length=200)
+    title = models.CharField(max_length=250)
     description = models.TextField()
     class Meta:
-        verbose_name = "محتوای اصلی"
+        verbose_name = "متن اصلی"
+        verbose_name_plural = "متن اصلی"
     def __str__(self):
         return self.title
     
@@ -103,11 +104,15 @@ class search_bar(models.Model):
 ############################################################################
 
 class ads(models.Model):
-    add_image = models.ImageField(upload_to='ads/')
+    name = models.CharField(max_length=200, default='sponsor')
+    image = models.ImageField(upload_to='ads/', default=None)
     position = models.PositiveIntegerField(default=0)
     class Meta:
         verbose_name_plural = "تبلیغات"
         verbose_name = "تبلیغ"
+        
+    def __str__(self):
+        return "ads content"
 
 ######################################################################
 

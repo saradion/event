@@ -1,21 +1,21 @@
 from django.contrib import admin
 from django.http import HttpRequest
-from .models import  maincontent, main_video, video_table, Footer
+from .models import  maincontent, main_video, video_table, Footer, ads, news, guest
 
 # Register your models here.
 
 
 @admin.register(main_video)
 class main_video_admin(admin.ModelAdmin):
-    list_display = ('title', 'description')
+    list_display = ('title', 'description',)
     search_fields = ('title',)
     
     
 @admin.register(video_table)
 class video_table_admin(admin.ModelAdmin):
-    list_display = ('title', 'category', 'views')
+    list_display = ('title', 'category',)
     list_filter = ('category',)
-    search_fields = ('title', 'description')
+    search_fields = ('title', 'description',)
     ordering = ('-views',)
     
     
@@ -25,7 +25,21 @@ class Footer_admin(admin.ModelAdmin):
     readonly_fields = ('id',)
     
     
-    def has_add_permission(self, request):
-        if Footer.objects.exists():
-            return False
-        return True
+@admin.register(ads)
+class ads_admin(admin.ModelAdmin):
+    list_display = ('name', 'image', 'position',)
+    
+    
+@admin.register(maincontent)
+class maincontent_admin(admin.ModelAdmin):
+    list_display = ('title', 'description',)
+    
+    
+@admin.register(news)
+class news_admin(admin.ModelAdmin):
+    list_display = ('poster', 'title', 'news_text', 'source',)
+    
+    
+@admin.register(guest)
+class guest_admin(admin.ModelAdmin):
+    list_display = ('name', 'image', 'detail',)
