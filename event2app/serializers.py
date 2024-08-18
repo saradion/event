@@ -1,4 +1,5 @@
 from rest_framework import serializers
+from django.urls import reverse
 from .models import (main_video, maincontent,
               video_table, Footer, 
               search_bar, ads, 
@@ -8,29 +9,34 @@ from .models import (main_video, maincontent,
 class main_content(serializers.ModelSerializer):
     class Meta:
         model = maincontent
-        fields = 'all'
+        fields = '__all__'
 
 
 
 class main_video_serializer(serializers.ModelSerializer):
-    shareable_link = serializers.SerializerMethodField()
+    slug = serializers.SerializerMethodField()
     class Meta:
         model = main_video
-        fields = 'all'
+        fields = '__all__'
         
-    def get_shareable_link(self, obj):
+    def get_slug(self, obj):
         request = self.context.get('request')
-        return request.build_absolute_url(obj.get_absolute_url())
-        
+        if request:
+            return request.scheme + '://' + request.get_host() + reverse('main_video_serializer', args=[obj.slug])
+        return None
         
 class video_table_serializer(serializers.ModelSerializer):
+    slug = serializers.SerializerMethodField()
+    
     class Meta:
         model = video_table
         fields = ['video_file', 'title', 'description', 'category', 'views', 'likes', 'spokesman', 'slug']
         
-    def get_shareable_link(self, obj):
+    def get_slug(self, obj):
         request = self.context.get('request')
-        return request.build_absolute_url(obj.get_absolute_url())
+        if request:
+            return request.scheme + '://' + request.get_host() + reverse('video_table_serializer', args=[obj.slug])    
+        return None
         
         
 class Footer_serializer(serializers.ModelSerializer):
@@ -41,19 +47,19 @@ class Footer_serializer(serializers.ModelSerializer):
 class search_bar_serializer(serializers.ModelSerializer):
     class Meta:
         model = search_bar
-        fields = ['query']
+        fields = ['title']
         
         
 class ads_serializer(serializers.ModelSerializer):
     class Meta:
-        models = ads
-        fields = 'all'
+        model = ads
+        fields = '__all__'
         
         
 class spokesman_serializer(serializers.ModelSerializer):
     class Meta:
         model = spokesman
-        fields = ['name', 'photo', 'description', 'insta_link']
+        fields = ['name', 'image', 'description', 'insta_link']
 
 
 class news_serializer(serializers.ModelSerializer):

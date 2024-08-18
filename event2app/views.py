@@ -28,7 +28,6 @@ class main_page(APIView):
         videotables = video_table.objects.all()
         videotables_data ={}
         logger = logging.getLogger(__name__)
-
         for category in ['category1', 'category2', 'category3', 'category4', 'category5', 'category6']:
             serialized_data = video_table_serializer(videotables.filter(category=category), many=True).data
             if not serialized_data:
@@ -107,7 +106,7 @@ class main_page(APIView):
 
 
 # the function is for video details
-    def post(self, request):
+    def video_play(self, request, video_id):
         action = request.data.get('action')
         slug = request.data.get('slug')
         video = get_object_or_404(video_table, slug=slug)

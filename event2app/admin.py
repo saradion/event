@@ -1,6 +1,5 @@
 from django.contrib import admin
-from django.http import HttpRequest
-from .models import  maincontent, main_video, video_table, Footer, ads, news, guest
+from .models import  maincontent, main_video, video_table, Footer, ads, news, guest, spokesman
 
 # Register your models here.
 
@@ -43,3 +42,8 @@ class news_admin(admin.ModelAdmin):
 @admin.register(guest)
 class guest_admin(admin.ModelAdmin):
     list_display = ('name', 'image', 'detail',)
+    
+    
+@admin.register(spokesman)
+class spokesman_admin(admin.ModelAdmin):
+    list_display = ('image', 'name', 'description', 'insta_link')
