@@ -6,13 +6,13 @@ from .models import  maincontent, main_video, video_table, Footer, ads, news, gu
 
 @admin.register(main_video)
 class main_video_admin(admin.ModelAdmin):
-    list_display = ('title', 'description',)
+    list_display = ('title', 'description', 'views',)
     search_fields = ('title',)
     
     
 @admin.register(video_table)
 class video_table_admin(admin.ModelAdmin):
-    list_display = ('title', 'category', 'video_id 'views')
+    list_display = ('title', 'category', 'views',)
     list_filter = ('category',)
     search_fields = ('title', 'description',)
     ordering = ('-views',)
