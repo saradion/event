@@ -22,7 +22,7 @@ class main_video_serializer(serializers.ModelSerializer):
     def get_slug(self, obj):
         request = self.context.get('request')
         if request:
-            return request.scheme + '://' + request.get_host() + reverse('main_video_serializer', args=[obj.slug])
+            return request.scheme + '://' + request.get_host() + obj.slug
         return None
         
 class video_table_serializer(serializers.ModelSerializer):
@@ -35,7 +35,7 @@ class video_table_serializer(serializers.ModelSerializer):
     def get_slug(self, obj):
         request = self.context.get('request')
         if request:
-            return request.scheme + '://' + request.get_host() + reverse('video_table_serializer', args=[obj.slug])    
+            return request.scheme + '://' + request.get_host() + obj.slug 
         return None
         
         

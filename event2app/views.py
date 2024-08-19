@@ -106,7 +106,7 @@ class main_page(APIView):
 
 
 # the function is for video details
-    def video_play(self, request, video_id):
+    def video_detail(self, request, video_id):
         action = request.data.get('action')
         slug = request.data.get('slug')
         video = get_object_or_404(video_table, slug=slug)

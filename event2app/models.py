@@ -52,6 +52,7 @@ class main_video(models.Model):
     title = models.CharField(max_length=250)
     description = models.TextField()
     main_video_file = models.ForeignKey(video_table, on_delete=models.CASCADE)
+    video_id = models.AutoField(primary_key=True)
     likes = models.PositiveIntegerField(default=0)
     views = models.PositiveIntegerField(default=0)
     slug = models.SlugField(unique=True, blank=True)

@@ -12,7 +12,7 @@ class main_video_admin(admin.ModelAdmin):
     
 @admin.register(video_table)
 class video_table_admin(admin.ModelAdmin):
-    list_display = ('title', 'category',)
+    list_display = ('title', 'category', 'video_id 'views')
     list_filter = ('category',)
     search_fields = ('title', 'description',)
     ordering = ('-views',)
