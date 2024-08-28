@@ -99,7 +99,7 @@ class Footer(models.Model):
 #########################################################################
 
 class search_bar(models.Model):
-    title = models.CharField(max_length=100)
+    title = models.CharField(max_length=100, default= None)
     
     class Meta:
         verbose_name = "پنل جستجو"

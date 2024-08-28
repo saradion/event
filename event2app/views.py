@@ -46,12 +46,13 @@ class main_page(APIView):
 
 
 # the search bar part to search among all videos in video table
-        query_content = request.query_params.get('q', None)
-        if query_content:
-            videos = video_table.objects.filter(title__icontains=query_content) 
+        query = request.query_params.get('q', None)
+        if query:
+            videos = video_table.objects.filter(title__icontains=query) 
         else:
             videos = video_table.objects.all()
         searchbar_data = search_bar_serializer(videos, many=True).data
+
 
 
 # filtering part for later too filter videos

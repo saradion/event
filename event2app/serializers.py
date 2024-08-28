@@ -1,9 +1,9 @@
 from rest_framework import serializers
 from django.urls import reverse
 from .models import (main_video, maincontent,
-              video_table, Footer, 
-              search_bar, ads, 
-              spokesman, news, guest)
+            video_table, Footer, 
+            search_bar, ads, 
+            spokesman, news, guest)
 
 
 class main_content(serializers.ModelSerializer):
