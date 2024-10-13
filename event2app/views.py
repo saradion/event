@@ -1,7 +1,7 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from rest_framework import status, generics
 from .serializers import (main_video_serializer, video_table_serializer,
-                        Footer_serializer, search_bar_serializer,
+                        Footer_serializer,
                         ads_serializer, spokesman_serializer,
                         news_serializer, guest_serializer)
 from .models import (maincontent, main_video,
@@ -45,17 +45,17 @@ class main_page(APIView):
         footer_data = Footer_serializer(footer_content).data if footer_content else {}
 
 
-# the search bar part to search among all videos in video table
-        query = request.query_params.get('q', None)
-        if query:
-            videos = video_table.objects.filter(title__icontains=query) 
-        else:
-            videos = video_table.objects.all()
-        searchbar_data = search_bar_serializer(videos, many=True).data
+# the search bar part which will be considered later
+        #query = request.query_params.get('q', None)
+        #if query:
+            #videos = video_table.objects.filter(title__icontains=query) 
+        #else:
+            #videos = video_table.objects.all()
+        #searchbar_data = search_bar_serializer(videos, many=True).data
 
 
 
-# filtering part for later too filter videos
+# filtering part which will be considered later
         #sort_by = request.query_params.get('sort_by', None)
         
         # if sort_by == 'views':
@@ -95,7 +95,7 @@ class main_page(APIView):
             'videotables': videotables_data,
             'mainvideo': mainvideo_data,
             'footer': footer_data,
-            'search_bar': searchbar_data,
+            #'search_bar': searchbar_data,
             'top_liked': top_liked_data,
             'top_viewed': top_viewed_data,
             'ads': ads_data,

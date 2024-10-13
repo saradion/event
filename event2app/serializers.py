@@ -44,10 +44,10 @@ class Footer_serializer(serializers.ModelSerializer):
         model = Footer
         fields = ['poster', 'social_media_links']
         
-class search_bar_serializer(serializers.ModelSerializer):
-    class Meta:
-        model = search_bar
-        fields = ['title']
+#class search_bar_serializer(serializers.ModelSerializer):
+    #class Meta:
+        #model = search_bar
+        #fields = ['title']
         
         
 class ads_serializer(serializers.ModelSerializer):
