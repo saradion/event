@@ -27,7 +27,7 @@ SECRET_KEY = 'django-insecure-_mf(cjf_ct7w58w4o!z4pzi4n_)ftd8%m73!cz!=9b-$qudfa0
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['irirooydad.ir', 'www.irirooydad.ir', '88.99.137.102']
+ALLOWED_HOSTS = ['irirooydad.ir', 'www.irirooydad.ir']
 
 
 # Application definition
@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'event2app',
     'rest_framework',
     'hitcount',
+    'corsheaders',
 ]
 
 MIDDLEWARE = [
@@ -54,6 +55,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'corsheaders.middleware.CorsMiddleware',
 ]
 
 X_FRAME_OPTIONS = 'SAMEORIGIN'
@@ -86,7 +88,12 @@ WSGI_APPLICATION = 'event2.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': BASE_DIR / 'irirooyd_eventdatabase',
+        'USER': 'mohammadsahraee29',
+        'PASSWORD': 'Ob-(M*HjPe8d',
+        'HOST': 'localhost',
+        'PORT': '5432',
+        'charset': 'utf8mb4',
     }
 }
 
@@ -127,6 +134,12 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 STATIC_ROOT = os.path.join(BASE_DIR, 'static/')
+#STATIC_ROOT = '/home/irirooyd/public_html/static'
+#STATIC_URL = '/static/
+
+MEDIA_ROOT = '/home/irirooyd/rooydad/media'
+MEDIA_URL = '/media/'
+
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.0/ref/settings/#default-auto-field
@@ -136,3 +149,9 @@ SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 SESSION_COOKIE_AGE = 900 
 SESSION_SAVE_EVERY_REQUEST = False
 
+
+CORS_ALLOW_ALL_ORIGINS = True
+CORS_ALLOW_CREDENTIALS = True
+CORS_ALLOWED_ORIGIN_REGEXES = [
+    'http://www.irirooydad.ir',
+]

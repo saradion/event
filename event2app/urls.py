@@ -3,6 +3,6 @@ from . import views
 
 
 urlpatterns = [
-    path('', views.main_page.as_view(), name='home'),
-    path('signup/', views.signupAPIView.as_view(), name='signup'),
+    #path('', views.redirect_home, name='red-home'),
+    path('api/', views.main_page.as_view(), name='main-api'),
 ]

@@ -15,6 +15,9 @@ from .forms import signupform
 import logging
 
 
+# def redirect_home(request):
+   # return redirect("https://i.irirooydad.ir")
+    
 class main_page(APIView):
     def get(self, request):
 
@@ -77,12 +80,12 @@ class main_page(APIView):
         news_data = news_serializer(news_items, many=True, context={'request': request}).data
 
 
-        top_liked = video_table.objects.all().order_by('-likes')[:3]
-        top_liked_data = video_table_serializer(top_liked, many= True, context={'request': request}).data
+        #top_liked = video_table.objects.all().order_by('-likes')[:3]
+        #top_liked_data = video_table_serializer(top_liked, many= True, context={'request': request}).data
         
         
-        top_viewed = video_table.objects.all().order_by('-views')[:3]
-        top_viewed_data = video_table_serializer(top_viewed, many=True, context={'request': request}).data
+        #top_viewed = video_table.objects.all().order_by('-views')[:3]
+        #top_viewed_data = video_table_serializer(top_viewed, many=True, context={'request': request}).data
 
 
 
@@ -96,8 +99,8 @@ class main_page(APIView):
             'mainvideo': mainvideo_data,
             'footer': footer_data,
             #'search_bar': searchbar_data,
-            'top_liked': top_liked_data,
-            'top_viewed': top_viewed_data,
+            #'top_liked': top_liked_data,
+            #'top_viewed': top_viewed_data,
             'ads': ads_data,
             'news': news_data,
             'spokesman': spokesman_data,
@@ -111,30 +114,3 @@ class main_page(APIView):
         action = request.data.get('action')
         slug = request.data.get('slug')
         video = get_object_or_404(video_table, slug=slug)
-
-
-# for getting likes and views from users
-        if action == 'like':
-            video.likes += 1
-        elif action == 'view':
-            video.views +=1
-        video.save()
-
-
-        return Response({
-            'likes': video.likes,
-            'views': video.views
-        }, status=status.HTTP_200_OK)
-
-
-# the most useless for getting info from the silly users
-class signupAPIView(APIView):
-    permission_classes = [AllowAny]
-    authentication_classes = [SessionAuthentication, BasicAuthentication]
-    def post(self, request):
-        form = signupform(request.data)
-        if form.is_valid():
-            form.save()
-            # do i need this part or not?
-            return Response({'message': 'انجام شد.'}, status=status.HTTP_201_CREATED)
-        return Response(form.errors, status=status.HTTP_400_BAD_REQUEST)

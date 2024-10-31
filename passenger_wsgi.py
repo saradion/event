@@ -1,0 +1,1 @@
+from event2.wsgi import application
