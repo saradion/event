@@ -52,10 +52,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-_mf(cjf_ct7w58w4o!z4pzi4n_)ftd8%m73!cz!=9b-$qudfa0'
+SECRET_KEY = 'secret_key'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = false
 
 ALLOWED_HOSTS = ['irirooydad.ir', 'www.irirooydad.ir', 'i.irirooydad.ir', 'www.i.irirooydad.ir']
 
@@ -120,8 +120,8 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'irirooyd_eventdatabase',
-        'USER': 'mohammadsahraee29',
-        'PASSWORD': 'Ob-(M*HjPe8d',
+        'USER': 'user',
+        'PASSWORD': 'password',
         'HOST': 'localhost',
         'PORT': '5432',
         'charset': 'utf8mb4',
